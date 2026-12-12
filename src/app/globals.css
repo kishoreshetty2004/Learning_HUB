@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #fffdf7;
+    background-image:
+      radial-gradient(at 10% 10%, rgba(251, 146, 60, 0.14) 0px, transparent 45%),
+      radial-gradient(at 90% 15%, rgba(56, 189, 248, 0.15) 0px, transparent 45%),
+      radial-gradient(at 80% 85%, rgba(168, 85, 247, 0.12) 0px, transparent 45%),
+      radial-gradient(at 15% 85%, rgba(52, 211, 153, 0.13) 0px, transparent 45%);
+    color: #1e1b4b;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .kid-card {
+    @apply rounded-3xl bg-white/90 backdrop-blur-md border-2 border-white shadow-[0_12px_32px_-8px_rgba(79,70,229,0.14)] transition-all duration-300;
+  }
+
+  .kid-card-hover {
+    @apply kid-card hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-10px_rgba(79,70,229,0.22)];
+  }
+
+  .btn-3d {
+    @apply inline-flex items-center justify-center gap-2 font-display font-bold rounded-2xl px-6 py-3 transition-all duration-150 active:translate-y-1 select-none cursor-pointer;
+  }
+
+  .btn-3d-orange {
+    @apply btn-3d bg-gradient-to-r from-orange-500 via-pink-500 to-rose-500 text-white shadow-[0_5px_0_0_#be123c] hover:brightness-105 active:shadow-[0_1px_0_0_#be123c];
+  }
+
+  .btn-3d-indigo {
+    @apply btn-3d bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-[0_5px_0_0_#4338ca] hover:brightness-105 active:shadow-[0_1px_0_0_#4338ca];
+  }
+
+  .btn-3d-emerald {
+    @apply btn-3d bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-[0_5px_0_0_#0f766e] hover:brightness-105 active:shadow-[0_1px_0_0_#0f766e];
+  }
+
+  .btn-3d-white {
+    @apply btn-3d bg-white text-indigo-900 border-2 border-indigo-200 shadow-[0_5px_0_0_#c7d2fe] hover:bg-indigo-50 active:shadow-[0_1px_0_0_#c7d2fe];
+  }
+}
+
+@keyframes robotBlink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+.robot-eye {
+  transform-origin: center;
+  animation: robotBlink 4s infinite;
+}
